@@ -31,7 +31,7 @@ window.SITE = {
   phone: "[PHONE]",
 
   // Email shown in the footer. Leave "" until the Zoho mailbox works.
-  email: "",
+  email: "info@firstwomenbazaar.com",
 
   // Full web addresses. Leave "" (empty) to hide that link.
   facebook: "",
