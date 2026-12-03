@@ -38,26 +38,29 @@
   }
   var CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 
-  /* Shows your photo if you've added one in content.js, otherwise a labelled box */
-  function photo(fig, key, labelText, altText) {
+  /* Shows your photo if you've added one in content.js, otherwise a patterned box.
+     Photos listed in "impressions" get a small "Artist's impression" label. */
+  function photo(fig, key, alt, caption) {
     fig.innerHTML = "";
+    fig.classList.remove("ph");
+    fig.removeAttribute("aria-hidden");
     var file = S.photos && S.photos[key];
     if (file) {
-      fig.classList.remove("ph");
+      var isImpression = (S.impressions || []).indexOf(key) > -1;
       var img = new Image();
       img.src = "images/" + file;
-      img.alt = altText;
+      img.alt = alt + (isImpression ? " (" + tr(T.impressionTag) + ")" : "");
       img.loading = key === "hero" ? "eager" : "lazy";
       img.decoding = "async";
       fig.appendChild(img);
+      if (isImpression) fig.appendChild(el("span", "tag", tr(T.impressionTag)));
     } else {
       fig.classList.add("ph");
-      fig.setAttribute("role", "img");
-      fig.setAttribute("aria-label", labelText);
-      var lab = el("span", "ph-label");
-      lab.innerHTML = CAMERA;
-      lab.appendChild(el("span", null, labelText));
-      fig.appendChild(lab);
+      fig.setAttribute("aria-hidden", "true");
+      var mark = el("span", "ph-mark");
+      mark.appendChild(el("i"));
+      if (caption) mark.appendChild(el("span", null, caption));
+      fig.appendChild(mark);
     }
   }
 
@@ -97,10 +100,9 @@
     $("[data-address]").textContent = tr(S.address);
 
     // Photos
-    $$("figure[data-photo]").forEach(function (f) {
-      var key = f.getAttribute("data-photo");
-      var alt = key === "food" ? tr(T.foodTitle) : key === "play" ? tr(T.kidsTitle) : tr(S.name);
-      photo(f, key, tr(T[f.getAttribute("data-label")]), alt);
+    $$("[data-photo]").forEach(function (f) {
+      var label = tr(T[f.getAttribute("data-label")]);
+      photo(f, f.getAttribute("data-photo"), label, label);
     });
 
     // Moving band (the list is repeated so it loops smoothly)
@@ -130,8 +132,7 @@
       var fig = el("figure", "panel");
       fig.style.setProperty("--i", i);
       var box = el("div", "panel-img");
-      var shot = lang === "ur" ? "آپ کی تصویر" : "Photo: " + p.shot;
-      photo(box, p.photo, shot, tr(p.label));
+      photo(box, p.photo, tr(p.label), "");
       fig.appendChild(box);
       var cap = el("figcaption");
       cap.appendChild(el("span", "no", "N° " + (i + 1)));
@@ -182,7 +183,7 @@
     var c = $("[data-contact]");
     c.innerHTML = "";
     function row(label, value, href) {
-      if (!value) return;
+      if (!value || /\[|XXX/.test(value)) return;   // not filled in yet: hide it
       var d = el("div");
       d.appendChild(el("dt", null, label));
       var dd = el("dd");
@@ -201,6 +202,12 @@
     row("Facebook", S.facebook ? "Facebook" : "", S.facebook);
     row("Instagram", S.instagram ? "Instagram" : "", S.instagram);
     row(tr(T.hoursLabel), tr(T.openValue));
+
+    // Hide any detail that is empty or still has [BRACKETS]
+    $$(".facts div").forEach(function (d) {
+      var t = d.querySelector("dd").textContent.trim();
+      d.hidden = !t || t.indexOf("[") > -1;
+    });
 
     tick();
     observe();

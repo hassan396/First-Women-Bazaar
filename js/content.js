@@ -21,7 +21,7 @@ window.SITE = {
   name: { en: "First Women Bazaar", ur: "فرسٹ ویمن بازار" },
 
   // Colour scheme: "maroon" (closest to the reel), "magenta", "emerald" or "plum"
-  theme: "maroon",
+  theme: "magenta",
 
   // WhatsApp number: country code 92, then the number, no + no spaces no dashes.
   // Example: "923001234567"
@@ -35,15 +35,15 @@ window.SITE = {
   instagram: "",
 
   // Google Maps "Share" link (open your place in Google Maps > Share > Copy link)
-  mapsLink: "",
+  mapsLink: "https://www.google.com/maps/search/?api=1&query=31.4932015,74.3977028",
 
   // Google Maps "Embed a map" address. In Google Maps: Share > Embed a map >
   // Copy HTML. Paste ONLY the part inside src="..." here. Leave "" to show a box instead.
-  mapEmbed: "",
+  mapEmbed: "https://maps.google.com/maps?q=31.4932015,74.3977028&z=17&output=embed",
 
   address: {
-    en: "[FULL ADDRESS], Nishat Colony, Lahore",
-    ur: "[پورا پتہ]، نشاط کالونی، لاہور"
+    en: "Saleemi Marriage Hall, Akhri Stop, Nishat Colony, Cantt, Lahore",
+    ur: "سلیمی میرج ہال، آخری اسٹاپ، نشاط کالونی، کینٹ، لاہور" // CHECK URDU
   },
 
   // Boys under this age may come in with their mothers.
@@ -78,9 +78,10 @@ window.SITE = {
   /* ---------- 3. Photos ----------
      1. Put your photo in the "images" folder (WebP, about 1200px wide; see README).
      2. Type its file name between the quotes, e.g. hero: "hero.webp"
-     Empty "" shows a labelled box saying what photo to take. */
+     Empty "" shows a patterned box until you add a photo. */
   photos: {
-    hero:      "",
+    hero:      "hall-top.webp",
+    hall:      "hall.webp",
     shawls:    "",
     suits:     "",
     jewellery: "",
@@ -90,6 +91,11 @@ window.SITE = {
     food:      "",
     play:      ""
   },
+
+  // Photos that are NOT real photos yet (AI pictures / artist's impressions).
+  // They get a small "Artist's impression" label so customers aren't misled.
+  // Remove a name from this list when you replace it with a real photo.
+  impressions: ["hero", "hall"],
 
 
   /* ---------- 4. All other text on the page ---------- */
@@ -173,6 +179,14 @@ window.SITE = {
       { en: "Kitchen & household items",        ur: "کچن اور گھریلو سامان" }
     ],
 
+    // How the hall will look
+    hallEyebrow: { en: "A first look", ur: "ایک جھلک" },
+    hallTitle:   { en: "How the hall will look", ur: "ہال کیسا دکھائی دے گا" }, // CHECK URDU
+    hallBody:    { en: "Stalls of shawls, suits, jewellery, bags and cosmetics under one roof at Saleemi Marriage Hall.",
+                   ur: "سلیمی میرج ہال میں ایک ہی چھت تلے شالوں، سوٹوں، زیورات، بیگز اور کاسمیٹکس کے اسٹالز۔" }, // CHECK URDU
+    impression:  { en: "Artist's impression. The real hall may look different.", ur: "یہ ایک خاکہ ہے، اصل ہال مختلف ہو سکتا ہے۔" }, // CHECK URDU
+    impressionTag: { en: "Artist's impression", ur: "خاکہ" }, // CHECK URDU
+
     // Food court
     foodEyebrow: { en: "First floor", ur: "پہلی منزل" },
     foodTitle:   { en: "The food court", ur: "فوڈ کورٹ" },
@@ -206,9 +220,9 @@ window.SITE = {
     openLabel:    { en: "Open", ur: "اوقات" },
     openValue:    { en: "Every day, 11am – 9pm", ur: "روزانہ صبح 11 سے رات 9 بجے تک" },
     rickshawLabel:{ en: "By rickshaw", ur: "رکشے سے" },
-    rickshawValue:{ en: "Ask for [LANDMARK], Nishat Colony", ur: "نشاط کالونی میں [قریبی نشانی] کا کہیں" },
+    rickshawValue:{ en: "Ask for Saleemi Marriage Hall, Akhri Stop, Nishat Colony", ur: "نشاط کالونی، آخری اسٹاپ، سلیمی میرج ہال کا کہیں" }, // CHECK URDU
     bikeLabel:    { en: "By bike", ur: "بائیک سے" },
-    bikeValue:    { en: "[Where to park]", ur: "[پارکنگ کی جگہ]" },
+    bikeValue:    { en: "", ur: "" },   // e.g. where to park. Empty = this line is hidden
     btnMaps:      { en: "Open in Google Maps", ur: "گوگل میپس میں کھولیں" },
     mapLabel:     { en: "Google Map", ur: "گوگل میپ" },
 
@@ -228,8 +242,9 @@ window.SITE = {
     rights:  { en: "© 2026 {{name}}", ur: "© 2026 فرسٹ ویمن بازار" },
 
     // Photo placeholders (shown until you add your photos)
-    photoHero: { en: "Your photo: the entrance, or shawls stacked on a table", ur: "آپ کی تصویر: داخلی دروازہ یا میز پر شالیں" },
-    photoFood: { en: "Your photo: a food counter or chai being poured", ur: "آپ کی تصویر: کھانے کا کاؤنٹر یا چائے" },
-    photoPlay: { en: "Your photo: the jumping castle, empty, no children's faces", ur: "آپ کی تصویر: خالی جمپنگ کاسل" }
+    photoHero: { en: "The hall", ur: "ہال" },
+    photoHall: { en: "How the hall will look, with stalls and shoppers", ur: "اسٹالز اور خریداروں کے ساتھ ہال کا خاکہ" },
+    photoFood: { en: "Food court", ur: "فوڈ کورٹ" },
+    photoPlay: { en: "Kids' play area", ur: "بچوں کے کھیلنے کی جگہ" }
   }
 };

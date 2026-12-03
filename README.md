@@ -45,7 +45,7 @@ If the page goes blank after an edit, you probably deleted a quote mark or a com
 **Fill these in first** (search the file for `[`):
 - `whatsapp`: your number like `923001234567` (92, then the number without the first 0).
 - `phone`, `facebook`, `instagram`, `mapsLink`, `mapEmbed`
-- `address`, the rickshaw landmark, and where to park a bike.
+- `address`, the rickshaw landmark, and where to park a bike (an empty line or one still in [BRACKETS] is hidden on the website).
 
 Lines marked `// CHECK URDU` should be read by a native Urdu speaker before you go live.
 
@@ -70,6 +70,15 @@ Lines marked `// CHECK URDU` should be read by a native Urdu speaker before you 
 | `home` | A table of decor pieces |
 | `food` | A food counter, or chai being poured (hands are fine, no faces) |
 | `play` | The jumping castle, **empty** |
+
+**Using AI pictures until you have real photos**
+
+You can make stall pictures with a free AI image tool (ChatGPT, Google Gemini or Meta AI) and use them the same way as photos. Two rules:
+1. Add the photo's name to the `impressions` list in `content.js`, e.g. `impressions: ["hero", "hall", "shawls"],`. The site then shows a small **"Artist's impression"** label on it, so customers aren't misled.
+2. When you replace it with a real photo, remove the name from that list.
+
+Example prompt (change the item for each stall):
+> Close-up photo of a neat stall table in a Pakistani ladies' bazaar, folded winter shawls and stoles stacked in warm colours (magenta, mustard, cream, maroon) on a red tablecloth, soft warm indoor light, marriage hall setting, no people, no faces, no text, portrait 4:5
 
 **Make the photo small and fast** (important on mobile data):
 1. Go to **https://squoosh.app** in your browser.
