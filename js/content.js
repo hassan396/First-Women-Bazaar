@@ -82,20 +82,24 @@ window.SITE = {
   photos: {
     hero:      "hall-top.webp",
     hall:      "hall.webp",
-    shawls:    "",
-    suits:     "",
-    jewellery: "",
-    bags:      "",
-    kids:      "",
-    home:      "",
-    food:      "",
-    play:      ""
+    shawls:    "shawls.webp",
+    suits:     "suits.webp",
+    jewellery: "jewellery.webp",
+    bags:      "bags.webp",
+    kids:      "kids.webp",
+    home:      "home.webp",
+    food:      "food.webp",
+    play:      "play.webp"
   },
 
   // Photos that are NOT real photos yet (AI pictures / artist's impressions).
   // They get a small "Artist's impression" label so customers aren't misled.
   // Remove a name from this list when you replace it with a real photo.
   impressions: ["hero", "hall"],
+
+  // Free stock photos (from Unsplash, see images/CREDITS.md), not taken at the bazaar.
+  // They get a small "Sample photo" label. Remove a name when you use your own photo.
+  samples: ["shawls", "suits", "jewellery", "bags", "kids", "home", "food", "play"],
 
 
   /* ---------- 4. All other text on the page ---------- */
@@ -186,6 +190,7 @@ window.SITE = {
                    ur: "سلیمی میرج ہال میں ایک ہی چھت تلے شالوں، سوٹوں، زیورات، بیگز اور کاسمیٹکس کے اسٹالز۔" }, // CHECK URDU
     impression:  { en: "Artist's impression. The real hall may look different.", ur: "یہ ایک خاکہ ہے، اصل ہال مختلف ہو سکتا ہے۔" }, // CHECK URDU
     impressionTag: { en: "Artist's impression", ur: "خاکہ" }, // CHECK URDU
+    sampleTag:     { en: "Sample photo", ur: "نمونے کی تصویر" }, // CHECK URDU
 
     // Food court
     foodEyebrow: { en: "First floor", ur: "پہلی منزل" },

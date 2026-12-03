@@ -46,14 +46,15 @@
     fig.removeAttribute("aria-hidden");
     var file = S.photos && S.photos[key];
     if (file) {
-      var isImpression = (S.impressions || []).indexOf(key) > -1;
+      var tagText = (S.impressions || []).indexOf(key) > -1 ? tr(T.impressionTag)
+                  : (S.samples || []).indexOf(key) > -1 ? tr(T.sampleTag) : "";
       var img = new Image();
       img.src = "images/" + file;
-      img.alt = alt + (isImpression ? " (" + tr(T.impressionTag) + ")" : "");
+      img.alt = alt + (tagText ? " (" + tagText + ")" : "");
       img.loading = key === "hero" ? "eager" : "lazy";
       img.decoding = "async";
       fig.appendChild(img);
-      if (isImpression) fig.appendChild(el("span", "tag", tr(T.impressionTag)));
+      if (tagText) fig.appendChild(el("span", "tag", tagText));
     } else {
       fig.classList.add("ph");
       fig.setAttribute("aria-hidden", "true");
