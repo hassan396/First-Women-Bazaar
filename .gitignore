@@ -1,0 +1,6 @@
+# design explorations and editor settings stay on this computer
+design/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
