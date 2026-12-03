@@ -30,6 +30,9 @@ window.SITE = {
   // Phone number as you want people to see it. Example: "0300 1234567"
   phone: "[PHONE]",
 
+  // Email shown in the footer. Leave "" until the Zoho mailbox works.
+  email: "",
+
   // Full web addresses. Leave "" (empty) to hide that link.
   facebook: "",
   instagram: "",
@@ -203,6 +206,7 @@ window.SITE = {
     // Footer
     whatsappLabel: { en: "WhatsApp", ur: "واٹس ایپ" },
     phoneLabel:    { en: "Phone", ur: "فون" },
+    emailLabel:    { en: "Email", ur: "ای میل" },
     hoursLabel:    { en: "Hours", ur: "اوقات" },
     photosNote: { en: "Hall picture is an artist's impression; product photos are for illustration.",
                   ur: "ہال کی تصویر خاکہ ہے؛ مصنوعات کی تصاویر صرف وضاحت کے لیے ہیں۔" }, // CHECK URDU

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://first-women-bazaar.netlify.app/sitemap.xml
+Sitemap: https://firstwomenbazaar.com/sitemap.xml

@@ -208,6 +208,7 @@
     }
     row(tr(T.whatsappLabel), "+" + String(S.whatsapp || "").replace(/[^\dX]/gi, ""), waLink(S.whatsappMessage));
     row(tr(T.phoneLabel), S.phone, S.phone && /\d/.test(S.phone) ? "tel:" + S.phone.replace(/[^\d+]/g, "") : null);
+    row(tr(T.emailLabel), S.email, S.email ? "mailto:" + S.email : null);
     row("Facebook", S.facebook ? "Facebook" : "", S.facebook);
     row("Instagram", S.instagram ? "Instagram" : "", S.instagram);
     row(tr(T.hoursLabel), tr(T.visitTitle));

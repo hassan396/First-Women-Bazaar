@@ -135,8 +135,7 @@ Two easy ways to save changes to GitHub:
 5. After a minute you get an address like `random-name-123.netlify.app`.
 6. Click **Site configuration → Change site name** and type `first-women-bazaar` (if it's free). Your address becomes `https://first-women-bazaar.netlify.app`.
 
-If you choose a different address, replace `https://first-women-bazaar.netlify.app` with yours in:
-`index.html` (search for "netlify"), `sitemap.xml`, and `robots.txt`.
+The site's own address is now **https://firstwomenbazaar.com**. It is written in `index.html` (search for "firstwomenbazaar"), `sitemap.xml` and `robots.txt`. Change all of them if the domain ever changes.
 
 *(Cloudflare Pages works the same way: https://pages.cloudflare.com → Create → Connect to Git.)*
 
@@ -150,7 +149,9 @@ If you choose a different address, replace `https://first-women-bazaar.netlify.a
 
 To connect it: in Netlify go to **Domain management → Add a domain**, type your domain, and Netlify shows the exact settings (DNS records) to copy into the place you bought it. HTTPS (the padlock) is turned on for free automatically.
 
-Then update the address in `index.html`, `sitemap.xml` and `robots.txt` as in step 6.
+Then update the address in `index.html`, `sitemap.xml` and `robots.txt` as in step 6 (already done for firstwomenbazaar.com).
+
+**Free email (Zoho Mail).** Sign up for Zoho Mail's *Forever Free* plan with your domain. Add the TXT, MX, SPF and DKIM records Zoho shows you at the place you bought the domain, next to the Netlify records. When the mailbox works, put the address in `content.js` → `email: "info@firstwomenbazaar.com",` and it appears in the footer.
 
 ---
 
