@@ -15,7 +15,7 @@
   if (qs) lang = qs[1];
   if (lang !== "en" && lang !== "ur") lang = "en";
 
-  root.setAttribute("data-theme", S.theme || "maroon");
+  root.setAttribute("data-theme", S.theme || "magenta");
 
   /* ---------- helpers ---------- */
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -36,25 +36,21 @@
     var num = String(S.whatsapp || "").replace(/\D/g, "");
     return "https://wa.me/" + num + "?text=" + encodeURIComponent(tr(msg));
   }
-  var CAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  function isImpression(key) { return (S.impressions || []).indexOf(key) > -1; }
 
-  /* Shows your photo if you've added one in content.js, otherwise a patterned box.
-     Photos listed in "impressions" get a small "Artist's impression" label. */
+  /* Shows your photo if you've added one in content.js, otherwise a patterned box. */
   function photo(fig, key, alt, caption) {
     fig.innerHTML = "";
     fig.classList.remove("ph");
     fig.removeAttribute("aria-hidden");
     var file = S.photos && S.photos[key];
     if (file) {
-      var tagText = (S.impressions || []).indexOf(key) > -1 ? tr(T.impressionTag)
-                  : (S.samples || []).indexOf(key) > -1 ? tr(T.sampleTag) : "";
       var img = new Image();
       img.src = "images/" + file;
-      img.alt = alt + (tagText ? " (" + tagText + ")" : "");
+      img.alt = alt + (isImpression(key) ? " (" + tr(T.impression) + ")" : "");
       img.loading = key === "hero" ? "eager" : "lazy";
       img.decoding = "async";
       fig.appendChild(img);
-      if (tagText) fig.appendChild(el("span", "tag", tagText));
     } else {
       fig.classList.add("ph");
       fig.setAttribute("aria-hidden", "true");
@@ -65,35 +61,53 @@
     }
   }
 
+  /* Splits a heading into words so they can rise one after another */
+  function split(node, text) {
+    node.textContent = "";
+    node.setAttribute("aria-label", text);
+    text.split(" ").forEach(function (w, i) {
+      var mask = el("span", "wm");
+      var word = el("span", "w", w);
+      word.style.setProperty("--i", i);
+      mask.setAttribute("aria-hidden", "true");
+      mask.appendChild(word);
+      node.appendChild(mask);
+      node.appendChild(document.createTextNode(" "));
+    });
+  }
+
   /* ---------- put every piece of text on the page ---------- */
   function render() {
     root.lang = lang;
     root.dir = lang === "ur" ? "rtl" : "ltr";
 
-    $$("[data-t]").forEach(function (n) { n.textContent = tr(T[n.getAttribute("data-t")]); });
+    $$("[data-t]").forEach(function (n) {
+      var txt = tr(T[n.getAttribute("data-t")]);
+      if (n.hasAttribute("data-split")) split(n, txt); else n.textContent = txt;
+    });
     $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     $(".menu-btn").setAttribute("aria-label", tr(T.menu));
 
-    // Big name at the top: each word slides up. The last word is in italic gold (English only).
+    // The big name: letters rise one by one. Last word in gold italic (English).
     var h1 = $(".hero-title");
     h1.innerHTML = "";
     h1.setAttribute("aria-label", tr(S.name));
-    var words = tr(S.name).split(" ");
-    var line = el("span", "line");
-    words.forEach(function (w, i) {
-      var span = el("span", "w", w);
-      span.style.setProperty("--i", i);
-      span.setAttribute("aria-hidden", "true");
-      if (lang === "en" && words.length > 1 && i === words.length - 1) span.classList.add("italic");
-      // break the name onto 2 lines before the last word, like the design
-      if (words.length > 1 && i === words.length - 1) { h1.appendChild(line); line = el("span", "line"); }
-      line.appendChild(span);
-      line.appendChild(document.createTextNode(" "));
+    var words = tr(S.name).split(" "), n = 0;
+    words.forEach(function (w, wi) {
+      var line = el("span", "line" + (lang === "en" && words.length > 1 && wi === words.length - 1 ? " italic" : ""));
+      line.setAttribute("aria-hidden", "true");
+      var chars = lang === "ur" ? [w] : w.split("");   // Urdu letters join, so animate whole words
+      chars.forEach(function (c) {
+        var ch = el("span", "ch", c);
+        ch.style.setProperty("--i", n++);
+        line.appendChild(ch);
+      });
+      h1.appendChild(line);
+      if (wi < words.length - 1) h1.appendChild(document.createTextNode(" "));
     });
-    h1.appendChild(line);
-    $$("[data-name-plain]").forEach(function (n) { n.textContent = tr(S.name); });
+    $$("[data-name-plain]").forEach(function (x) { x.textContent = tr(S.name); });
 
-    // Buttons and links
+    // Links
     $$("[data-wa]").forEach(function (a) { a.href = waLink(S.whatsappMessage); });
     $$("[data-wa-sell]").forEach(function (a) { a.href = waLink(S.sellMessage); });
     var maps = S.mapsLink || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Nishat Colony, Lahore");
@@ -105,30 +119,32 @@
       var label = tr(T[f.getAttribute("data-label")]);
       photo(f, f.getAttribute("data-photo"), label, label);
     });
+    $$("[data-impression-note]").forEach(function (p) {
+      var key = p.getAttribute("data-impression-note");
+      p.textContent = S.photos[key] && isImpression(key) ? tr(T.impression) : "";
+    });
+    $("[data-photos-note]").textContent = S.illustrativePhotos ? tr(T.photosNote) : "";
 
-    // Moving band (the list is repeated so it loops smoothly)
+    // Moving band
     var mq = $("[data-marquee]");
     mq.innerHTML = "";
-    var words2 = T.marquee[lang] || T.marquee.en;
-    words2.concat(words2).concat(words2).concat(words2).forEach(function (w) { mq.appendChild(el("span", null, w)); });
+    var mw = T.marquee[lang] || T.marquee.en;
+    mw.concat(mw).concat(mw).concat(mw).forEach(function (w) { mq.appendChild(el("span", null, w)); });
 
-    // Why ladies only
+    // Ladies only tiles
     var why = $("[data-why]");
     why.innerHTML = "";
     T.whyItems.forEach(function (it, i) {
-      var li = el("li");
+      var li = el("li", "tile");
       li.style.setProperty("--i", i);
       li.appendChild(el("span", "n", "0" + (i + 1)));
-      var d = el("div");
-      d.appendChild(el("span", "t", tr(it.title)));
-      d.appendChild(el("span", "b", tr(it.body)));
-      li.appendChild(d);
+      li.appendChild(el("span", "t", tr(it)));
       why.appendChild(li);
     });
 
-    // Product panels
-    var panels = $("[data-panels]");
-    panels.innerHTML = "";
+    // Stall panels
+    var panels = $("[data-panels]"), dots = $("[data-dots]");
+    panels.innerHTML = ""; dots.innerHTML = "";
     T.panels.forEach(function (p, i) {
       var fig = el("figure", "panel");
       fig.style.setProperty("--i", i);
@@ -136,13 +152,13 @@
       photo(box, p.photo, tr(p.label), "");
       fig.appendChild(box);
       var cap = el("figcaption");
-      cap.appendChild(el("span", "no", "N° " + (i + 1)));
+      cap.appendChild(el("span", "no", (i < 9 ? "0" : "") + (i + 1)));
       cap.appendChild(el("span", "lb", tr(p.label)));
       fig.appendChild(cap);
       panels.appendChild(fig);
+      dots.appendChild(el("span", i === 0 ? "on" : null));
     });
 
-    // Lists
     function list(sel, items) {
       var ul = $(sel);
       ul.innerHTML = "";
@@ -152,11 +168,9 @@
         ul.appendChild(li);
       });
     }
-    list("[data-findall]", T.findAll);
     list("[data-rules]", T.rules);
     list("[data-foodmenu]", T.foodMenu[lang] || T.foodMenu.en);
 
-    // Offers: hide the whole section when there are none
     var offers = (S.offers || []).filter(function (o) { return o && (o.en || o.ur); });
     $("#offers").hidden = offers.length === 0;
     list("[data-offers]", offers);
@@ -165,7 +179,6 @@
     var map = $("[data-map]");
     map.innerHTML = "";
     if (S.mapEmbed) {
-      map.classList.remove("ph");
       var f = document.createElement("iframe");
       f.src = S.mapEmbed;
       f.loading = "lazy";
@@ -174,17 +187,13 @@
       map.appendChild(f);
     } else {
       map.classList.add("ph");
-      var lab = el("span", "ph-label");
-      lab.innerHTML = CAMERA.replace("M4 8h3l2-3h6l2 3h3v11H4z", "M12 21s-6-5.7-6-11a6 6 0 0 1 12 0c0 5.3-6 11-6 11z").replace('cx="12" cy="13" r="3.5"', 'cx="12" cy="10" r="2"');
-      lab.appendChild(el("span", null, tr(T.mapLabel)));
-      map.appendChild(lab);
     }
 
-    // Footer contact list
+    // Footer contact list (anything not filled in yet is hidden)
     var c = $("[data-contact]");
     c.innerHTML = "";
     function row(label, value, href) {
-      if (!value || /\[|XXX/.test(value)) return;   // not filled in yet: hide it
+      if (!value || /\[|XXX/.test(value)) return;
       var d = el("div");
       d.appendChild(el("dt", null, label));
       var dd = el("dd");
@@ -197,24 +206,17 @@
       d.appendChild(dd);
       c.appendChild(d);
     }
-    var num = String(S.whatsapp || "").replace(/\D/g, "");
     row(tr(T.whatsappLabel), "+" + String(S.whatsapp || "").replace(/[^\dX]/gi, ""), waLink(S.whatsappMessage));
     row(tr(T.phoneLabel), S.phone, S.phone && /\d/.test(S.phone) ? "tel:" + S.phone.replace(/[^\d+]/g, "") : null);
     row("Facebook", S.facebook ? "Facebook" : "", S.facebook);
     row("Instagram", S.instagram ? "Instagram" : "", S.instagram);
-    row(tr(T.hoursLabel), tr(T.openValue));
-
-    // Hide any detail that is empty or still has [BRACKETS]
-    $$(".facts div").forEach(function (d) {
-      var t = d.querySelector("dd").textContent.trim();
-      d.hidden = !t || t.indexOf("[") > -1;
-    });
+    row(tr(T.hoursLabel), tr(T.visitTitle));
 
     tick();
     observe();
   }
 
-  /* ---------- load the full Urdu font only when someone picks Urdu ---------- */
+  /* ---------- full Urdu font loads only when someone picks Urdu ---------- */
   var urduLoaded = false;
   function loadUrdu() {
     if (urduLoaded) return;
@@ -224,7 +226,6 @@
     l.href = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap";
     document.head.appendChild(l);
   }
-
   $$("[data-lang]").forEach(function (b) {
     b.addEventListener("click", function () {
       lang = b.getAttribute("data-lang");
@@ -235,12 +236,17 @@
   });
   if (lang === "ur") loadUrdu();
 
-  /* ---------- countdown ---------- */
+  /* ---------- countdown (numbers flip when they change) ---------- */
   var cd = $(".countdown");
   function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function setUnit(u, v) {
+    var b = $('[data-unit="' + u + '"]');
+    if (b.textContent === String(v)) return;
+    b.textContent = v;
+    b.classList.remove("flip"); void b.offsetWidth; b.classList.add("flip");
+  }
   function tick() {
-    var now = Date.now();
-    var d = S.dates, target = null, label = null;
+    var now = Date.now(), d = S.dates, target = null, label = null;
     var open = Date.parse(d.opening), s1 = Date.parse(d.saleStart), s2 = Date.parse(d.saleEnd);
     if (now < open) { target = open; label = T.countOpening; }
     else if (now < s1) { target = s1; label = T.countSaleStart; }
@@ -249,10 +255,10 @@
     cd.hidden = false;
     var left = Math.max(0, Math.floor((target - now) / 1000));
     $("[data-count-label]").textContent = tr(label);
-    $('[data-unit="d"]').textContent = Math.floor(left / 86400);
-    $('[data-unit="h"]').textContent = pad(Math.floor(left % 86400 / 3600));
-    $('[data-unit="m"]').textContent = pad(Math.floor(left % 3600 / 60));
-    $('[data-unit="s"]').textContent = pad(left % 60);
+    setUnit("d", Math.floor(left / 86400));
+    setUnit("h", pad(Math.floor(left % 86400 / 3600)));
+    setUnit("m", pad(Math.floor(left % 3600 / 60)));
+    setUnit("s", pad(left % 60));
   }
   setInterval(tick, 1000);
 
@@ -274,28 +280,69 @@
   $$("#menu a").forEach(function (a) { a.addEventListener("click", closeMenu); });
   menu.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeMenu(); menuBtn.focus(); } });
 
-  /* ---------- things fade in as you scroll ---------- */
+  /* ---------- things animate in as they scroll into view ---------- */
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      $$(".wipe", e.target).forEach(function (w) { w.classList.add("in"); });
+      io.unobserve(e.target);
     });
-  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 }) : null;
-
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }) : null;
   function observe() {
-    $$(".reveal, .numbered, .panels").forEach(function (n) {
+    $$(".reveal, .wipe, [data-split], .tiles, .panels, .diamonds").forEach(function (n) {
+      if (n.classList.contains("in")) return;
+      // a fully hidden picture can't be "seen", so watch the box around it instead
+      if (n.classList.contains("wipe")) n = n.parentElement;
       if (io) io.observe(n); else n.classList.add("in");
     });
   }
 
+  /* ---------- stall panels: dots follow the swipe ---------- */
+  var panelsEl = $("[data-panels]");
+  panelsEl.addEventListener("scroll", function () {
+    var w = panelsEl.firstElementChild ? panelsEl.firstElementChild.offsetWidth + 12 : 1;
+    var i = Math.round(Math.abs(panelsEl.scrollLeft) / w);
+    $$("[data-dots] span").forEach(function (d, k) { d.classList.toggle("on", k === i); });
+  }, { passive: true });
+
+  /* ---------- gentle depth effect on big pictures while scrolling ---------- */
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var px = $$("[data-parallax]"), ticking = false;
+  function parallax() {
+    ticking = false;
+    var vh = window.innerHeight;
+    px.forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = (r.top + r.height / 2 - vh / 2) / vh;          // about -1 … 1
+      var img = n.querySelector("img");
+      if (img) img.style.setProperty("--py", (p * -22).toFixed(1) + "px");
+    });
+  }
+  if (!still) {
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+    }, { passive: true });
+  }
+
   /* ---------- WhatsApp button that follows you on phones ---------- */
-  var float = $(".wa-float"), actions = $(".actions"), footer = $(".footer");
+  var float = $(".wa-float");
   float.hidden = false;
   if ("IntersectionObserver" in window) {
-    var heroVisible = true, footVisible = false;
-    var upd = function () { float.classList.toggle("show", !heroVisible && !footVisible); };
-    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; upd(); }).observe(actions);
-    new IntersectionObserver(function (e) { footVisible = e[0].isIntersecting; upd(); }).observe(footer);
+    var heroOn = true, footOn = false;
+    var upd = function () { float.classList.toggle("show", !heroOn && !footOn); };
+    new IntersectionObserver(function (e) { heroOn = e[0].isIntersecting; upd(); }).observe($(".actions"));
+    new IntersectionObserver(function (e) { footOn = e[0].isIntersecting; upd(); }).observe($(".footer"));
   }
 
   render();
+  if (!still) parallax();
+
+  /* ---------- start: logo intro (first visit), then the top section plays ---------- */
+  var introMs = root.classList.contains("intro") && !still ? 1500 : 0;
+  setTimeout(function () {
+    root.classList.remove("intro");
+    root.classList.add("ready");
+  }, introMs);
 })();

@@ -27,7 +27,13 @@
 <!-- Only the few Urdu letters shown in English mode; the full Urdu font loads when someone taps اردو -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400&display=swap&text=%D8%A7%D8%A8%D8%AA%D8%AE%D8%AF%D8%B1%D8%B2%D8%B3%D8%B5%D9%81%D9%84%D9%85%D9%86%D9%88%D9%B9%DA%A9%DB%8C%DB%92">
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  // turn on animations; play the short logo intro once per visit
+  (function (d) {
+    d.classList.add('js');
+    try { if (!sessionStorage.getItem('fwb-intro')) { d.classList.add('intro', 'has-intro'); sessionStorage.setItem('fwb-intro', '1'); } } catch (e) {}
+  })(document.documentElement);
+</script>
 
 <!-- Business details for Google. Fill the [BRACKETS] when you have them. -->
 <script type="application/ld+json">
@@ -60,16 +66,21 @@
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to main content</a>
 
-<!-- ============ TOP / HERO ============ -->
+<!-- Short logo intro (first visit only) -->
+<div class="curtain" aria-hidden="true">
+  <svg viewBox="0 0 120 120" width="120" height="120"><circle class="c1" cx="60" cy="60" r="56"/><circle class="c2" cx="60" cy="60" r="48"/><text x="60" y="69" text-anchor="middle">FWB</text></svg>
+</div>
+
+<!-- ============ TOP ============ -->
 <header class="hero" id="top">
   <div class="jaali" aria-hidden="true"></div>
 
   <div class="bar wrap">
     <a class="badge" href="#top" aria-label="Home">
-      <svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><circle cx="26" cy="26" r="24.5"/><circle cx="26" cy="26" r="20.5" class="thin"/><text x="26" y="30.5" text-anchor="middle">FWB</text></svg>
+      <svg viewBox="0 0 52 52" width="48" height="48" aria-hidden="true"><circle cx="26" cy="26" r="24.5"/><circle cx="26" cy="26" r="20.5" class="thin"/><text x="26" y="30.5" text-anchor="middle">FWB</text></svg>
     </a>
     <nav class="nav-inline" aria-label="Main">
-      <a href="#why" data-t="navWhy"></a>
+      <a href="#hall" data-t="navHall"></a>
       <a href="#find" data-t="navFind"></a>
       <a href="#food" data-t="navFood"></a>
       <a href="#visit" data-t="navVisit"></a>
@@ -80,21 +91,20 @@
         <button type="button" data-lang="ur" aria-pressed="false" lang="ur" class="ur-btn">اردو</button>
       </div>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-        <span class="sr" data-t="menu">Menu</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M8 15h12"/></svg>
       </button>
     </div>
   </div>
 
   <div class="hero-grid wrap">
     <div class="hero-text">
-      <p class="eyebrow light rise" style="--d:0" data-t="heroEyebrow"></p>
+      <p class="eyebrow light hero-in" style="--d:0" data-t="heroEyebrow"></p>
       <h1 class="hero-title" data-name></h1>
-      <p class="tagline-ur rise" style="--d:5" lang="ur" dir="rtl">صرف خواتین کے لیے</p>
+      <p class="tagline-ur hero-in" style="--d:6" lang="ur" dir="rtl">صرف خواتین کے لیے</p>
       <div class="ornament draw" aria-hidden="true"><span></span><i></i><span></span></div>
-      <p class="hero-line rise" style="--d:6" data-t="heroLine"></p>
+      <p class="hero-dates hero-in" style="--d:7" data-t="heroDates"></p>
 
-      <div class="countdown rise" style="--d:7" aria-live="off" hidden>
+      <div class="countdown hero-in" style="--d:8" hidden>
         <p class="count-label" data-count-label></p>
         <div class="count-units">
           <div><b data-unit="d">0</b><span data-t="days"></span></div>
@@ -104,24 +114,22 @@
         </div>
       </div>
 
-      <dl class="dates rise" style="--d:8">
-        <div><dt data-t="openingLabel"></dt><dd data-t="openingDate"></dd></div>
-        <div><dt data-t="saleLabel"></dt><dd data-t="saleDate"></dd></div>
-      </dl>
-
-      <div class="actions rise" style="--d:9">
+      <div class="actions hero-in" style="--d:9">
         <a class="btn btn-light" data-wa href="#" target="_blank" rel="noopener">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
           <span data-t="btnWhatsapp"></span>
         </a>
-        <a class="btn btn-ghost" href="#visit">
+        <a class="text-link" data-maps href="#" target="_blank" rel="noopener">
           <span data-t="btnDirections"></span>
           <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
     </div>
 
-    <figure class="arch arch-hero rise" style="--d:4" data-photo="hero" data-label="photoHero"></figure>
+    <div class="hero-visual">
+      <figure class="arch arch-hero" data-photo="hero" data-label="photoHero" data-parallax></figure>
+      <p class="note-light" data-impression-note="hero"></p>
+    </div>
   </div>
 </header>
 
@@ -132,6 +140,7 @@
   </button>
   <nav aria-label="Menu">
     <a href="#why" data-t="navWhy"></a>
+    <a href="#hall" data-t="navHall"></a>
     <a href="#find" data-t="navFind"></a>
     <a href="#food" data-t="navFood"></a>
     <a href="#kids" data-t="navKids"></a>
@@ -140,76 +149,69 @@
   </nav>
 </div>
 
-<!-- Moving band of words -->
 <div class="marquee" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
 
 <main id="main">
 
-  <!-- ============ WHY LADIES ONLY ============ -->
+  <!-- ============ LADIES ONLY ============ -->
   <section class="section wrap why" id="why">
-    <div class="head reveal">
-      <p class="eyebrow" data-t="whyEyebrow"></p>
-      <h2 data-t="whyTitle"></h2>
+    <div class="head">
+      <p class="eyebrow reveal" data-t="whyEyebrow"></p>
+      <h2 data-split data-t="whyTitle"></h2>
     </div>
-    <ol class="numbered" data-why></ol>
+    <ol class="tiles" data-why></ol>
   </section>
 
-  <!-- ============ HOW THE HALL WILL LOOK ============ -->
+  <!-- ============ THE HALL ============ -->
   <section class="section soft hall" id="hall">
-    <div class="wrap hall-grid">
-      <div class="head reveal">
-        <p class="eyebrow" data-t="hallEyebrow"></p>
-        <h2 data-t="hallTitle"></h2>
-        <p class="lead" data-t="hallBody"></p>
-        <div class="ornament dark" aria-hidden="true"><span></span><i></i><span></span></div>
-      </div>
-      <figure class="hall-frame reveal">
-        <div class="hall-img" data-photo="hall" data-label="photoHall"></div>
-        <figcaption data-t="impression"></figcaption>
-      </figure>
+    <div class="wrap head center">
+      <p class="eyebrow reveal" data-t="hallEyebrow"></p>
+      <h2 data-split data-t="hallTitle"></h2>
     </div>
+    <figure class="hall-frame">
+      <div class="hall-img wipe" data-photo="hall" data-label="photoHall" data-parallax></div>
+      <figcaption data-impression-note="hall"></figcaption>
+    </figure>
   </section>
 
-  <!-- ============ WHAT YOU'LL FIND ============ -->
+  <!-- ============ STALLS ============ -->
   <section class="section find" id="find">
-    <div class="wrap head reveal">
-      <p class="eyebrow" data-t="findEyebrow"></p>
-      <h2 data-t="findTitle"></h2>
-      <p class="hint" data-t="findHint"></p>
+    <div class="wrap head">
+      <p class="eyebrow reveal" data-t="findEyebrow"></p>
+      <h2 data-split data-t="findTitle"></h2>
     </div>
     <div class="panels" data-panels></div>
-    <div class="wrap full-list reveal">
-      <h3 data-t="findAllTitle"></h3>
-      <ul class="cols" data-findall></ul>
+    <div class="wrap panel-foot">
+      <div class="dots" data-dots aria-hidden="true"></div>
+      <p class="more reveal" data-t="findMore"></p>
     </div>
   </section>
 
   <!-- ============ FOOD COURT ============ -->
   <section class="section soft" id="food">
     <div class="wrap split">
-      <figure class="arch reveal" data-photo="food" data-label="photoFood"></figure>
-      <div class="split-text reveal">
-        <p class="eyebrow" data-t="foodEyebrow"></p>
-        <h2 data-t="foodTitle"></h2>
-        <p class="lead" data-t="foodBody"></p>
-        <ul class="menu-dots" data-foodmenu></ul>
+      <figure class="arch wipe" data-photo="food" data-label="photoFood"></figure>
+      <div class="split-text">
+        <p class="eyebrow reveal" data-t="foodEyebrow"></p>
+        <h2 data-split data-t="foodTitle"></h2>
+        <ul class="menu-dots reveal" data-foodmenu></ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ KIDS ============ -->
+  <!-- ============ PLAY AREA ============ -->
   <section class="section" id="kids">
     <div class="wrap split flip">
-      <figure class="photo-box reveal" data-photo="play" data-label="photoPlay"></figure>
-      <div class="split-text reveal">
-        <p class="eyebrow" data-t="kidsEyebrow"></p>
-        <h2 data-t="kidsTitle"></h2>
-        <p class="lead" data-t="kidsBody"></p>
+      <figure class="photo-box wipe" data-photo="play" data-label="photoPlay"></figure>
+      <div class="split-text">
+        <p class="eyebrow reveal" data-t="kidsEyebrow"></p>
+        <h2 data-split data-t="kidsTitle"></h2>
+        <p class="lead reveal" data-t="kidsBody"></p>
       </div>
     </div>
   </section>
 
-  <!-- ============ OFFERS (hides itself when the list in content.js is empty) ============ -->
+  <!-- ============ OFFERS (hidden when the list in content.js is empty) ============ -->
   <section class="section wrap" id="offers" hidden>
     <div class="offers reveal">
       <p class="eyebrow" data-t="offersEyebrow"></p>
@@ -222,43 +224,34 @@
   <section class="rules" id="rules">
     <div class="jaali" aria-hidden="true"></div>
     <div class="wrap rules-inner">
-      <div class="head reveal">
-        <p class="eyebrow light" data-t="rulesEyebrow"></p>
-        <h2 data-t="rulesTitle"></h2>
-      </div>
-      <ul class="diamonds reveal" data-rules></ul>
+      <p class="eyebrow light reveal" data-t="rulesEyebrow"></p>
+      <ul class="diamonds" data-rules></ul>
     </div>
   </section>
 
   <!-- ============ VISIT ============ -->
   <section class="section" id="visit">
     <div class="wrap split">
-      <div class="split-text reveal">
-        <p class="eyebrow" data-t="visitEyebrow"></p>
-        <h2 data-t="visitTitle"></h2>
-        <p class="lead" data-address></p>
-        <dl class="facts">
-          <div><dt data-t="openLabel"></dt><dd data-t="openValue"></dd></div>
-          <div><dt data-t="rickshawLabel"></dt><dd data-t="rickshawValue"></dd></div>
-          <div><dt data-t="bikeLabel"></dt><dd data-t="bikeValue"></dd></div>
-        </dl>
-        <a class="btn btn-brand" data-maps href="#" target="_blank" rel="noopener">
+      <div class="split-text">
+        <p class="eyebrow reveal" data-t="visitEyebrow"></p>
+        <h2 data-split data-t="visitTitle"></h2>
+        <p class="lead reveal" data-address></p>
+        <a class="btn btn-brand reveal" data-maps href="#" target="_blank" rel="noopener">
           <span data-t="btnMaps"></span>
           <svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-      <div class="map reveal" data-map></div>
+      <div class="map wipe" data-map></div>
     </div>
   </section>
 
   <!-- ============ SELL WITH US ============ -->
   <section class="section soft" id="sell">
-    <div class="wrap narrow center reveal">
-      <p class="eyebrow" data-t="sellEyebrow"></p>
-      <h2 data-t="sellTitle"></h2>
-      <div class="ornament dark" aria-hidden="true"><span></span><i></i><span></span></div>
-      <p class="lead" data-t="sellBody"></p>
-      <a class="btn btn-outline" data-wa-sell href="#" target="_blank" rel="noopener">
+    <div class="wrap narrow center">
+      <p class="eyebrow reveal" data-t="sellEyebrow"></p>
+      <h2 data-split data-t="sellTitle"></h2>
+      <p class="lead reveal" data-t="sellBody"></p>
+      <a class="btn btn-outline reveal" data-wa-sell href="#" target="_blank" rel="noopener">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
         <span data-t="btnSell"></span>
       </a>
@@ -270,7 +263,7 @@
 <footer class="footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <svg viewBox="0 0 52 52" width="56" height="56" aria-hidden="true" class="badge-foot"><circle cx="26" cy="26" r="24.5"/><circle cx="26" cy="26" r="20.5" class="thin"/><text x="26" y="30.5" text-anchor="middle">FWB</text></svg>
+      <svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true" class="badge-foot"><circle cx="26" cy="26" r="24.5"/><circle cx="26" cy="26" r="20.5" class="thin"/><text x="26" y="30.5" text-anchor="middle">FWB</text></svg>
       <div>
         <p class="footer-name" data-name-plain></p>
         <p class="footer-ur" lang="ur" dir="rtl">فرسٹ ویمن بازار</p>
@@ -280,11 +273,11 @@
   </div>
   <div class="wrap footer-legal">
     <p data-t="notBank"></p>
+    <p data-photos-note></p>
     <p data-t="rights"></p>
   </div>
 </footer>
 
-<!-- Sticky WhatsApp button on phones -->
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" hidden>
   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
   <span data-t="btnWhatsapp"></span>

@@ -92,164 +92,128 @@ window.SITE = {
     play:      "play.webp"
   },
 
-  // Photos that are NOT real photos yet (AI pictures / artist's impressions).
-  // They get a small "Artist's impression" label so customers aren't misled.
-  // Remove a name from this list when you replace it with a real photo.
+  // Pictures that are NOT real photos of the bazaar (AI pictures).
+  // They get a small "Artist's impression" note. Remove a name when you use a real photo.
   impressions: ["hero", "hall"],
 
-  // Free stock photos (from Unsplash, see images/CREDITS.md), not taken at the bazaar.
-  // They get a small "Sample photo" label. Remove a name when you use your own photo.
-  samples: ["shawls", "suits", "jewellery", "bags", "kids", "home", "food", "play"],
+  // true = the footer says product photos are for illustration (stock photos).
+  // Change to false once all photos are your own.
+  illustrativePhotos: true,
 
 
-  /* ---------- 4. All other text on the page ---------- */
+  /* ---------- 4. All other text on the page (kept short on purpose) ---------- */
   text: {
 
     // Menu
-    navWhy:    { en: "Why ladies only", ur: "صرف خواتین کیوں" },
-    navFind:   { en: "What you'll find", ur: "کیا ملے گا" },
-    navFood:   { en: "Food court",       ur: "فوڈ کورٹ" },
-    navKids:   { en: "Kids' play area",  ur: "بچوں کے کھیلنے کی جگہ" },
-    navVisit:  { en: "Visit us",         ur: "ہم سے ملیں" },
-    navSell:   { en: "Sell with us",     ur: "ہمارے ساتھ فروخت کریں" },
-    menu:      { en: "Menu",  ur: "مینیو" },
-    close:     { en: "Close", ur: "بند کریں" },
-    skip:      { en: "Skip to main content", ur: "مرکزی مواد پر جائیں" },
+    navWhy:   { en: "Ladies only", ur: "صرف خواتین" },
+    navHall:  { en: "The hall",    ur: "ہال" },
+    navFind:  { en: "Stalls",      ur: "اسٹالز" },
+    navFood:  { en: "Food court",  ur: "فوڈ کورٹ" },
+    navKids:  { en: "Play area",   ur: "کھیل کی جگہ" },
+    navVisit: { en: "Visit",       ur: "پتہ" },
+    navSell:  { en: "Sell with us", ur: "اسٹال لگائیں" },
+    menu:     { en: "Menu",  ur: "مینیو" },
+    close:    { en: "Close", ur: "بند کریں" },
+    skip:     { en: "Skip to main content", ur: "مرکزی مواد پر جائیں" },
 
-    // Hero (top of page)
-    heroEyebrow: { en: "Ladies only · Nishat Colony, Lahore", ur: "صرف خواتین · نشاط کالونی، لاہور" },
-    tagline:     { en: "Ladies only", ur: "صرف خواتین کے لیے" },
-    heroLine:    { en: "A bazaar of our own: shopping, chaat and a play area for the children, with no men inside.",
-                   ur: "ہمارا اپنا بازار: خریداری، چاٹ اور بچوں کے کھیلنے کی جگہ، اندر کوئی مرد نہیں۔" }, // CHECK URDU
-    openingLabel:{ en: "Soft opening", ur: "سافٹ اوپننگ" },
-    openingDate: { en: "Saturday 19 December 2026", ur: "ہفتہ، 19 دسمبر 2026" },
-    saleLabel:   { en: "Christmas & Quaid Day Sale", ur: "کرسمس اور یومِ قائد سیل" },
-    saleDate:    { en: "25 December – 10 January", ur: "25 دسمبر تا 10 جنوری" },
-    hoursShort:  { en: "Open every day, 11am – 9pm", ur: "روزانہ صبح 11 بجے سے رات 9 بجے تک" },
+    // Top of page
+    heroEyebrow: { en: "Ladies only · Nishat Colony", ur: "صرف خواتین · نشاط کالونی" },
+    heroDates:   { en: "Opens Sat 19 Dec · Sale 25 Dec – 10 Jan", ur: "افتتاح ہفتہ 19 دسمبر · سیل 25 دسمبر تا 10 جنوری" },
     btnWhatsapp: { en: "Message us on WhatsApp", ur: "واٹس ایپ پر پیغام بھیجیں" },
-    btnDirections:{ en: "Get directions", ur: "راستہ دیکھیں" },
+    btnDirections: { en: "Get directions", ur: "راستہ دیکھیں" },
 
     // Countdown
-    countOpening:   { en: "Doors open in",   ur: "افتتاح میں باقی" },
-    countSaleStart: { en: "Sale starts in",  ur: "سیل شروع ہونے میں" },
-    countSaleEnd:   { en: "Sale ends in",    ur: "سیل ختم ہونے میں" },
+    countOpening:   { en: "Doors open in",  ur: "افتتاح میں باقی" },
+    countSaleStart: { en: "Sale starts in", ur: "سیل شروع ہونے میں" },
+    countSaleEnd:   { en: "Sale ends in",   ur: "سیل ختم ہونے میں" },
     days:  { en: "days",  ur: "دن" },
-    hours: { en: "hours", ur: "گھنٹے" },
-    mins:  { en: "mins",  ur: "منٹ" },
-    secs:  { en: "secs",  ur: "سیکنڈ" },
+    hours: { en: "hrs",   ur: "گھنٹے" },
+    mins:  { en: "min",   ur: "منٹ" },
+    secs:  { en: "sec",   ur: "سیکنڈ" },
 
     // Moving band of words
     marquee: {
-      en: ["Shawls", "Stoles", "Bangles", "Clutches", "Unstitched suits", "Chaat", "Gol gappay", "Chai", "Toys", "Home decor"],
-      ur: ["شالیں", "اسٹولز", "چوڑیاں", "کلچ", "ان سلے سوٹ", "چاٹ", "گول گپے", "چائے", "کھلونے", "گھر کی سجاوٹ"]
+      en: ["Shawls", "Stoles", "Bangles", "Clutches", "Unstitched suits", "Chaat", "Gol gappay", "Chai"],
+      ur: ["شالیں", "اسٹولز", "چوڑیاں", "کلچ", "ان سلے سوٹ", "چاٹ", "گول گپے", "چائے"]
     },
 
-    // Why ladies only
-    whyEyebrow: { en: "Why ladies only", ur: "صرف خواتین کیوں؟" },
+    // Ladies only
+    whyEyebrow: { en: "Ladies only", ur: "صرف خواتین" },
     whyTitle:   { en: "Shop freely, at your own pace", ur: "بلا جھجک، اپنی مرضی سے خریداری" }, // CHECK URDU
     whyItems: [
-      { title: { en: "Women staff only", ur: "صرف خواتین عملہ" },
-        body:  { en: "Every counter is run by women.", ur: "ہر کاؤنٹر پر خواتین۔" } },
-      { title: { en: "A trial room", ur: "ٹرائل روم" },
-        body:  { en: "Try things on before you buy.", ur: "خریدنے سے پہلے پہن کر دیکھیں۔" } },
-      { title: { en: "No men inside", ur: "اندر کوئی مرد نہیں" },
-        body:  { en: "Men wait in the waiting area at the gate.", ur: "مرد حضرات گیٹ پر انتظار گاہ میں بیٹھیں۔" } }, // CHECK URDU
-      { title: { en: "A safe play area", ur: "بچوں کے لیے محفوظ جگہ" },
-        body:  { en: "Children play nearby while you shop.", ur: "آپ خریداری کریں، بچے قریب ہی کھیلیں۔" } }
+      { en: "Women staff only",   ur: "صرف خواتین عملہ" },
+      { en: "Private trial room", ur: "ٹرائل روم" },
+      { en: "No men inside",      ur: "اندر کوئی مرد نہیں" },
+      { en: "Safe play area",     ur: "بچوں کے لیے محفوظ جگہ" }
     ],
 
-    // What you'll find
-    findEyebrow: { en: "What you'll find", ur: "کیا ملے گا" },
-    findTitle:   { en: "Everything for the winter season", ur: "سردیوں کی ہر ضرورت" }, // CHECK URDU
-    findHint:    { en: "Swipe to see more", ur: "مزید دیکھنے کے لیے سوائپ کریں" },
+    // The hall
+    hallEyebrow: { en: "Saleemi Marriage Hall", ur: "سلیمی میرج ہال" }, // CHECK URDU
+    hallTitle:   { en: "A first look", ur: "ایک جھلک" },
+    impression:  { en: "Artist's impression", ur: "خاکہ" }, // CHECK URDU
+
+    // Stalls
+    findEyebrow: { en: "The stalls", ur: "اسٹالز" },
+    findTitle:   { en: "Dressed for winter", ur: "سردیوں کی تیاری" }, // CHECK URDU
     panels: [
-      { photo: "shawls",    label: { en: "Shawls, stoles & sweaters", ur: "شالیں، اسٹولز اور سویٹر" }, shot: "Shawls folded in a stack, daylight" },
-      { photo: "suits",     label: { en: "Unstitched winter suits",   ur: "سردیوں کے ان سلے سوٹ" },   shot: "Suit fabric laid out flat" },
-      { photo: "jewellery", label: { en: "Jewellery & bangles",       ur: "زیورات اور چوڑیاں" },      shot: "Bangles on a stand, close up" },
-      { photo: "bags",      label: { en: "Bags & clutches",           ur: "بیگ اور کلچ" },            shot: "Clutches lined up on a shelf" },
-      { photo: "kids",      label: { en: "Kids' winter wear",         ur: "بچوں کے سردیوں کے کپڑے" }, shot: "Small sweaters on hangers" },
-      { photo: "home",      label: { en: "Gifts & home decor",        ur: "تحائف اور گھر کی سجاوٹ" }, shot: "A table of decor pieces" }
+      { photo: "shawls",    label: { en: "Shawls & stoles",  ur: "شالیں اور اسٹولز" } },
+      { photo: "suits",     label: { en: "Winter suits",     ur: "سردیوں کے سوٹ" } },
+      { photo: "jewellery", label: { en: "Bangles & jewellery", ur: "چوڑیاں اور زیورات" } },
+      { photo: "bags",      label: { en: "Bags & clutches",  ur: "بیگ اور کلچ" } },
+      { photo: "kids",      label: { en: "Kids' wear",       ur: "بچوں کے کپڑے" } },
+      { photo: "home",      label: { en: "Gifts & decor",    ur: "تحائف اور سجاوٹ" } }
     ],
-    findAllTitle: { en: "The full list", ur: "مکمل فہرست" },
-    findAll: [
-      { en: "Winter shawls, stoles & sweaters", ur: "سردیوں کی شالیں، اسٹولز اور سویٹر" },
-      { en: "Unstitched winter suits",          ur: "سردیوں کے ان سلے سوٹ" },
-      { en: "Artificial jewellery & bangles",   ur: "مصنوعی زیورات اور چوڑیاں" },
-      { en: "Bags & clutches",                  ur: "بیگ اور کلچ" },
-      { en: "Cosmetics & hair accessories",     ur: "کاسمیٹکس اور بالوں کی اشیاء" },
-      { en: "Kids' winter wear",                ur: "بچوں کے سردیوں کے کپڑے" },
-      { en: "Toys",                             ur: "کھلونے" },
-      { en: "Gifts & home decor",               ur: "تحائف اور گھر کی سجاوٹ" },
-      { en: "Kitchen & household items",        ur: "کچن اور گھریلو سامان" }
-    ],
-
-    // How the hall will look
-    hallEyebrow: { en: "A first look", ur: "ایک جھلک" },
-    hallTitle:   { en: "How the hall will look", ur: "ہال کیسا دکھائی دے گا" }, // CHECK URDU
-    hallBody:    { en: "Stalls of shawls, suits, jewellery, bags and cosmetics under one roof at Saleemi Marriage Hall.",
-                   ur: "سلیمی میرج ہال میں ایک ہی چھت تلے شالوں، سوٹوں، زیورات، بیگز اور کاسمیٹکس کے اسٹالز۔" }, // CHECK URDU
-    impression:  { en: "Artist's impression. The real hall may look different.", ur: "یہ ایک خاکہ ہے، اصل ہال مختلف ہو سکتا ہے۔" }, // CHECK URDU
-    impressionTag: { en: "Artist's impression", ur: "خاکہ" }, // CHECK URDU
-    sampleTag:     { en: "Sample photo", ur: "نمونے کی تصویر" }, // CHECK URDU
+    findMore: { en: "Also cosmetics, toys and household items", ur: "کاسمیٹکس، کھلونے اور گھریلو سامان بھی" },
 
     // Food court
-    foodEyebrow: { en: "First floor", ur: "پہلی منزل" },
-    foodTitle:   { en: "The food court", ur: "فوڈ کورٹ" },
-    foodBody:    { en: "Chaat, dahi bhallay, gol gappay and hot chai, all run by women.",
-                   ur: "چاٹ، دہی بھلے، گول گپے اور گرم چائے، سب خواتین کے ہاتھوں۔" }, // CHECK URDU
+    foodEyebrow: { en: "First floor · Run by women", ur: "پہلی منزل · خواتین کے زیرِ انتظام" }, // CHECK URDU
+    foodTitle:   { en: "Food court", ur: "فوڈ کورٹ" },
     foodMenu:    { en: ["Chaat", "Dahi bhallay", "Gol gappay", "Chai"], ur: ["چاٹ", "دہی بھلے", "گول گپے", "چائے"] },
 
-    // Kids
+    // Play area
     kidsEyebrow: { en: "For the children", ur: "بچوں کے لیے" },
-    kidsTitle:   { en: "Kids' play area", ur: "بچوں کے کھیلنے کی جگہ" },
-    kidsBody:    { en: "A jumping castle during the winter holidays, looked after by a woman attendant. Boys under {{age}} may come in with their mothers.",
-                   ur: "سردیوں کی چھٹیوں میں جمپنگ کاسل، جس کی نگرانی ایک خاتون کرتی ہیں۔ {{age}} سال سے کم عمر لڑکے اپنی والدہ کے ساتھ آ سکتے ہیں۔" }, // CHECK URDU
+    kidsTitle:   { en: "Play area", ur: "کھیل کی جگہ" },
+    kidsBody:    { en: "A jumping castle, watched by a woman attendant.", ur: "جمپنگ کاسل، خاتون نگران کے ساتھ۔" }, // CHECK URDU
 
-    // Offers
+    // Offers (only shown when the offers list above has something in it)
     offersEyebrow: { en: "Christmas & Quaid Day Sale", ur: "کرسمس اور یومِ قائد سیل" },
     offersTitle:   { en: "Current offers", ur: "موجودہ آفرز" },
 
     // House rules
     rulesEyebrow: { en: "House rules", ur: "بازار کے اصول" },
-    rulesTitle:   { en: "A few simple rules", ur: "چند آسان اصول" },
     rules: [
-      { en: "Ladies only.", ur: "صرف خواتین۔" },
-      { en: "Boys under {{age}} may come with their mothers.", ur: "{{age}} سال سے کم عمر لڑکے والدہ کے ساتھ آ سکتے ہیں۔" },
-      { en: "Men wait in the waiting area at the gate.", ur: "مرد حضرات گیٹ پر انتظار گاہ میں انتظار کریں۔" }, // CHECK URDU
-      { en: "Please don't take photos of other customers.", ur: "براہِ کرم دوسری خواتین کی تصویر نہ لیں۔" } // CHECK URDU
+      { en: "Ladies only", ur: "صرف خواتین" },
+      { en: "Boys under {{age}} with their mothers", ur: "{{age}} سال سے کم عمر لڑکے والدہ کے ساتھ" },
+      { en: "Men wait at the gate", ur: "مرد حضرات گیٹ پر انتظار کریں" }, // CHECK URDU
+      { en: "No photos of other customers", ur: "دوسری خواتین کی تصویر نہ لیں" } // CHECK URDU
     ],
 
-    // Visit us
-    visitEyebrow: { en: "Visit us", ur: "ہم سے ملیں" },
-    visitTitle:   { en: "Nishat Colony, Lahore", ur: "نشاط کالونی، لاہور" },
-    openLabel:    { en: "Open", ur: "اوقات" },
-    openValue:    { en: "Every day, 11am – 9pm", ur: "روزانہ صبح 11 سے رات 9 بجے تک" },
-    rickshawLabel:{ en: "By rickshaw", ur: "رکشے سے" },
-    rickshawValue:{ en: "Ask for Saleemi Marriage Hall, Akhri Stop, Nishat Colony", ur: "نشاط کالونی، آخری اسٹاپ، سلیمی میرج ہال کا کہیں" }, // CHECK URDU
-    bikeLabel:    { en: "By bike", ur: "بائیک سے" },
-    bikeValue:    { en: "", ur: "" },   // e.g. where to park. Empty = this line is hidden
+    // Visit
+    visitEyebrow: { en: "Visit", ur: "پتہ" },
+    visitTitle:   { en: "Every day, 11am – 9pm", ur: "روزانہ صبح 11 سے رات 9 بجے تک" },
     btnMaps:      { en: "Open in Google Maps", ur: "گوگل میپس میں کھولیں" },
-    mapLabel:     { en: "Google Map", ur: "گوگل میپ" },
+    mapLabel:     { en: "Map", ur: "نقشہ" },
 
     // Sell with us
     sellEyebrow: { en: "Coming soon", ur: "جلد آ رہا ہے" },
-    sellTitle:   { en: "Sell with us", ur: "ہمارے ساتھ فروخت کریں" },
-    sellBody:    { en: "Run a business from home? We're planning stalls for women sellers. Message us on WhatsApp to register your interest.",
-                   ur: "گھر سے کاروبار کرتی ہیں؟ ہم خواتین کے لیے اسٹالز کا انتظام کر رہے ہیں۔ دلچسپی ہو تو واٹس ایپ پر پیغام بھیجیں۔" }, // CHECK URDU
-    btnSell:     { en: "Register interest on WhatsApp", ur: "واٹس ایپ پر رابطہ کریں" },
+    sellTitle:   { en: "Sell with us", ur: "ہمارے ساتھ اسٹال لگائیں" }, // CHECK URDU
+    sellBody:    { en: "Stalls for women with home businesses.", ur: "گھریلو کاروبار کرنے والی خواتین کے لیے اسٹالز۔" }, // CHECK URDU
+    btnSell:     { en: "Register on WhatsApp", ur: "واٹس ایپ پر رجسٹر کریں" },
 
     // Footer
     whatsappLabel: { en: "WhatsApp", ur: "واٹس ایپ" },
     phoneLabel:    { en: "Phone", ur: "فون" },
     hoursLabel:    { en: "Hours", ur: "اوقات" },
+    photosNote: { en: "Hall picture is an artist's impression; product photos are for illustration.",
+                  ur: "ہال کی تصویر خاکہ ہے؛ مصنوعات کی تصاویر صرف وضاحت کے لیے ہیں۔" }, // CHECK URDU
     notBank: { en: "{{name}} is an independent business and is not part of First Women Bank Ltd.",
                ur: "فرسٹ ویمن بازار ایک آزاد کاروبار ہے اور فرسٹ ویمن بینک لمیٹڈ کا حصہ نہیں ہے۔" }, // CHECK URDU
     rights:  { en: "© 2026 {{name}}", ur: "© 2026 فرسٹ ویمن بازار" },
 
-    // Photo placeholders (shown until you add your photos)
+    // Shown only in frames that have no photo yet
     photoHero: { en: "The hall", ur: "ہال" },
-    photoHall: { en: "How the hall will look, with stalls and shoppers", ur: "اسٹالز اور خریداروں کے ساتھ ہال کا خاکہ" },
+    photoHall: { en: "The hall", ur: "ہال" },
     photoFood: { en: "Food court", ur: "فوڈ کورٹ" },
-    photoPlay: { en: "Kids' play area", ur: "بچوں کے کھیلنے کی جگہ" }
+    photoPlay: { en: "Play area", ur: "کھیل کی جگہ" }
   }
 };
